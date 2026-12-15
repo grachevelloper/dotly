@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+
+# Получаем путь к текущему скрипту
+SCRIPT_PATH="${BASH_SOURCE[0]}"
+# Получаем путь к директории, содержащей скрипт
+SCRIPT_DIR="$(dirname "$SCRIPT_PATH")" || exit 1
+# Поднимаемся на уровень выше и получаем абсолютный путь к корню проекта
+PROJECT_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)" || exit 1
+
+readonly PROJECT_ROOT
+
+source "$PROJECT_ROOT/lib/constants.sh" || exit 1
+source "$PROJECT_ROOT/commands/help.sh" || exit 1
+source "$PROJECT_ROOT/commands/version.sh" || exit 1
+source "$PROJECT_ROOT/commands/error.sh" || exit 1
+
+case "${1:-}" in
+	help|-h|--help|"")
+		show_help
+		;;
+	version|-v|--version)
+		show_version
+		;;
+	*)
+		show_error "$1"
+		exit 1
+		;;
+esac
