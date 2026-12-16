@@ -7,4 +7,5 @@ show_help() {
 
 	printf "  %-17s %s\n" "-h, --help" "Show help"
 	printf "  %-17s %s\n" "-v, --version" "Show version"
+	printf "  %-17s %s\n" "init" "Initialize dotfiles storage"
 }
