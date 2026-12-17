@@ -11,6 +11,8 @@ PROJECT_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)" || exit 1
 
 readonly PROJECT_ROOT
 
+source "$PROJECT_ROOT/lib/config.sh" || exit 1
+source "$PROJECT_ROOT/lib/filesystem.sh" || exit 1
 source "$PROJECT_ROOT/lib/constants.sh" || exit 1
 source "$PROJECT_ROOT/commands/error.sh" || exit 1
 source "$PROJECT_ROOT/commands/help.sh" || exit 1
