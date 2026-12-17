@@ -17,6 +17,7 @@ source "$PROJECT_ROOT/lib/constants.sh" || exit 1
 source "$PROJECT_ROOT/commands/error.sh" || exit 1
 source "$PROJECT_ROOT/commands/help.sh" || exit 1
 source "$PROJECT_ROOT/commands/init.sh" || exit 1
+source "$PROJECT_ROOT/commands/status.sh" || exit 1
 source "$PROJECT_ROOT/commands/version.sh" || exit 1
 
 case "${1:-}" in
@@ -28,6 +29,9 @@ case "${1:-}" in
 		;;
 	"init")
 		init "$1"
+		;;
+	status)
+		show_status
 		;;
 	*)
 		show_error "$1"
