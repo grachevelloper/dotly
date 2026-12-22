@@ -5,41 +5,41 @@ create_config() {
 	local has_changes=false
 	local dir
 	local -a config_dirs
-	local status="$STATUS_OK"
+	local status="$PATH_VALID"
 
 	config_dirs=("${path}"/{files,backups})
 	for dir in "${config_dirs[@]}"; do
 		check_directory_existence "$dir" || status=$?
 
 		case "$status" in
-		    "$STATUS_OK")
+		    "$PATH_VALID")
 		        continue
 		        ;;
-		    "$STATUS_MISSING")
+		    "$PATH_NOT_FOUND")
 		         ensure_directory "$dir"
 				 echo "Created directory: $(basename "$dir")"
 				 has_changes=true
 		        ;;
-		    "$STATUS_INVALID")
+		    "$PATH_TYPE_MISMATCH")
 				echo "Error: expected a directory at $dir" >&2
 				return 1
 		        ;;
 		esac
-		status="$STATUS_OK"
+		status="$PATH_VALID"
 	done
 
 	local config_file="${path}/config"
     check_file_existence "$config_file" || status=$?
     case "$status" in
-	    "$STATUS_OK")
+	    "$PATH_VALID")
 				show_status_and_exit_code "$has_changes"
 	        ;;
-	    "$STATUS_MISSING")
+	    "$PATH_NOT_FOUND")
 	         ensure_file "$config_file"
 			 echo "Created file: $(basename "$config_file")"
 			 has_changes=true
 	        ;;
-	    "$STATUS_INVALID")
+	    "$PATH_TYPE_MISMATCH")
 			echo "Error: expected a file at $config_file" >&2
 			return 1
 	        ;;

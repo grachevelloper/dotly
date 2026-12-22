@@ -6,8 +6,9 @@ show_status() {
 	local errors=0
 
 	printf '%s storage status\nLocation: %s\n\n' "$APP_NAME" "$storage"
+
 	for entry in files backups config; do
-		code="$STATUS_OK"
+		code="$PATH_VALID"
 		if [[ "$entry" == config ]]; then
 			check_file_existence "$storage/$entry" || code=$?
 		else
@@ -16,12 +17,13 @@ show_status() {
 		fi
 
 		case "$code" in
-			"$STATUS_OK")      label=OK ;;
-			"$STATUS_MISSING") label=MISSING ;;
+			"$PATH_VALID")      label=OK ;;
+			"$PATH_NOT_FOUND") label=MISSING ;;
 			*)                 label=INVALID ;;
 		esac
+
 		printf '%-10s %s\n' "[$label]" "$entry"
-		if [[ "$code" != "$STATUS_OK" ]]; then
+		if [[ "$code" != "$PATH_VALID" ]]; then
 			(( ++errors ))
 		fi
 	done

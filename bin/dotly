@@ -15,12 +15,17 @@ source "$PROJECT_ROOT/lib/config.sh" || exit 1
 source "$PROJECT_ROOT/lib/filesystem.sh" || exit 1
 source "$PROJECT_ROOT/lib/constants.sh" || exit 1
 source "$PROJECT_ROOT/commands/error.sh" || exit 1
+source "$PROJECT_ROOT/commands/add.sh" || exit 1
 source "$PROJECT_ROOT/commands/help.sh" || exit 1
 source "$PROJECT_ROOT/commands/init.sh" || exit 1
 source "$PROJECT_ROOT/commands/status.sh" || exit 1
 source "$PROJECT_ROOT/commands/version.sh" || exit 1
 
 case "${1:-}" in
+	add)
+		shift
+		add "$@"
+		;;
 	help|-h|--help|"")
 		show_help
 		;;

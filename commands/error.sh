@@ -5,5 +5,5 @@ show_error() {
 
 	echo "Error: unknown command '$message'" >&2
 	echo "Run '$CLI_NAME --help' for usage." >&2
-	return "$STATUS_MISSING"
+	return 1
 }
